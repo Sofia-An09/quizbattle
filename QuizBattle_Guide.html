@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizBattle — інструкція із запуску</title>
+<style>
+:root{--paper:#F2F4FA;--ink:#1B1A3F;--muted:#5B5A80;--card:#fff;--line:#D9DDEE;--accent:#F5A300;--teal:#0E8F87;--code:#17163A;--codefg:#E8E8FF;--warnbg:#FFF4D6;--notebg:#E1F5F3}
+@media (prefers-color-scheme:dark){:root{--paper:#12122B;--ink:#E9E9F7;--muted:#A3A2CC;--card:#1B1B3D;--line:#2E2E5C;--accent:#FFB62E;--teal:#38C7BD;--code:#0C0C20;--warnbg:#3A3015;--notebg:#10343A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1180px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+aside h1{font:700 22px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+aside p{margin:0 0 20px;color:var(--muted);font-size:14px}
+aside a{display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14.5px}
+aside a:hover,aside a:focus-visible{background:var(--card);outline:2px solid var(--accent)}
+aside a b{min-width:22px;color:var(--accent)}
+main{padding:40px 36px 80px}
+h2{font:700 28px/1.25 Georgia,"Times New Roman",serif;margin:56px 0 8px;scroll-margin-top:20px}
+h2:first-child{margin-top:0}
+h3{font-size:17px;margin:28px 0 6px}
+p,li{max-width:70ch}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+pre{position:relative;background:var(--code);color:var(--codefg);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:12px 0}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:13.5px;line-height:1.6}
+pre button{position:absolute;top:8px;right:8px;background:transparent;color:var(--codefg);border:1px solid #5b5a90;border-radius:5px;font-size:12px;padding:2px 8px;cursor:pointer}
+pre button:hover{background:#2c2b5e}
+.step{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:6px 20px 14px;margin:16px 0}
+.step>h3{margin-top:14px}
+ol,ul{padding-left:22px}
+li{margin:4px 0}
+.note,.warn{border-radius:8px;padding:10px 16px;margin:14px 0;max-width:76ch}
+.note{background:var(--notebg);border-left:5px solid var(--teal)}
+.warn{background:var(--warnbg);border-left:5px solid var(--accent)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--code);color:var(--codefg);font-weight:600}
+.pill{display:inline-block;font:600 12px ui-monospace,Consolas,monospace;padding:1px 8px;border-radius:99px;background:var(--code);color:var(--codefg)}
+@media (max-width:860px){.wrap{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <h1>QuizBattle</h1>
+  <p>Від нуля до працюючого додатка</p>
+  <nav>
+    <a href="#s0"><b>0</b>Що в архіві</a>
+    <a href="#s1"><b>1</b>Локальний запуск бекенду</a>
+    <a href="#s2"><b>2</b>База даних (Supabase / Neon)</a>
+    <a href="#s3"><b>3</b>Тестові дані (сідер)</a>
+    <a href="#s4"><b>4</b>GitHub</a>
+    <a href="#s5"><b>5</b>Деплой на Render</a>
+    <a href="#s6"><b>6</b>Android-додаток</a>
+    <a href="#s7"><b>7</b>Перевірка вимог ТЗ</a>
+    <a href="#s8"><b>8</b>API-ендпоінти</a>
+    <a href="#s9"><b>9</b>Якщо щось не працює</a>
+  </nav>
+</aside>
+<main>
+
+<h2 id="s0">Що в архіві</h2>
+<p>Усі файли коду вже створені. Вам лишилось зробити те, що не можна автоматизувати: створити акаунти на Supabase, GitHub і Render та вставити пару адрес і паролів.</p>
+<pre><code>QuizBattle/
+├── backend/            FastAPI-сервер (PyCharm)
+│   ├── app/            main, models, schemas, security, deps, routers/
+│   ├── seed.py         генератор 520 квізів і 520 гравців
+│   ├── requirements.txt
+│   └── .env.example
+├── android/            проєкт Android Studio (Kotlin + Compose)
+├── render.yaml         конфіг деплою для Render
+└── README.md</code></pre>
+<div class="note"><b>Перевірено:</b> бекенд запускався й проходив тест усіх ендпоінтів (логін, пагінація, фільтри, 403 для гравця, CRUD адміна, submit, рейтинг, refresh). Android-код я не міг зібрати тут (немає Android SDK), тож при першій синхронізації Gradle можливі дрібні правки версій — див. розділ 9.</div>
+<div class="warn"><b>Відхилення від ТЗ (свідомі):</b> у <code>quizzes</code> додано <code>created_at</code> і <code>plays_count</code> (потрібні для <code>sort_by=newest/popularity</code>). Додано <code>POST /questions/{id}/check</code> — миттєва підсвітка правильної відповіді під час гри; бали в рейтинг нараховує лише <code>/submit</code>, який перераховує все на сервері.</div>
+
+<h2 id="s1">Локальний запуск бекенду</h2>
+<div class="step">
+<h3>PyCharm + FastAPI</h3>
+<ol>
+<li>PyCharm → <b>File → Open</b> → оберіть папку <code>backend</code>.</li>
+<li>Створіть віртуальне середовище (PyCharm запропонує автоматично) і встановіть залежності:</li>
+</ol>
+<pre><code>python -m venv .venv
+.venv\Scripts\activate          # Windows;  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env          # macOS/Linux: cp .env.example .env</code></pre>
+<ol start="3">
+<li>У файлі <code>.env</code> вкажіть <code>DATABASE_URL</code> (з розділу 2) і довгий випадковий <code>SECRET_KEY</code>.</li>
+<li>Запустіть сервер:</li>
+</ol>
+<pre><code>uvicorn app.main:app --reload --host 0.0.0.0 --port 8000</code></pre>
+<ol start="5"><li>Відкрийте <code>http://127.0.0.1:8000/docs</code> — інтерактивна документація Swagger. Таблиці створюються автоматично при старті.</li></ol>
+</div>
+
+<h2 id="s2">База даних (Supabase або Neon)</h2>
+<div class="step">
+<h3>Варіант A — Supabase</h3>
+<ol>
+<li>Зайдіть на <b>supabase.com</b> → <b>Start your project</b> → увійдіть через GitHub.</li>
+<li><b>New project</b>: назва <code>quizbattle</code>, регіон найближчий (напр. Frankfurt), придумайте <b>Database Password</b> і збережіть його.</li>
+<li>Зачекайте 1–2 хвилини, поки проєкт створиться.</li>
+<li>Натисніть кнопку <b>Connect</b> угорі → вкладка <b>Connection string</b> (або Database → Connection pooling) → оберіть <b>Transaction pooler</b> і скопіюйте URI. Він схожий на:</li>
+</ol>
+<pre><code>postgresql://postgres.abcdefgh:[YOUR-PASSWORD]@aws-0-eu-central-1.pooler.supabase.com:6543/postgres</code></pre>
+<ol start="5"><li>Замініть <code>[YOUR-PASSWORD]</code> на ваш пароль. Якщо в паролі є символи <code>@ : / ? #</code> — закодуйте їх (напр. <code>@</code> → <code>%40</code>) або задайте простіший пароль.</li>
+<li>Вставте цей рядок у <code>DATABASE_URL</code> у <code>.env</code>.</li></ol>
+<div class="warn">Не беріть «Direct connection» (<code>db.xxxx.supabase.co:5432</code>): вона працює лише по IPv6, а Render (безкоштовний) — по IPv4, і сервер не зможе підключитися. Використовуйте саме <b>pooler</b>. Код уже налаштований для PgBouncer і SSL. Назви кнопок у Supabase можуть трохи змінюватися.</div>
+<h3>Варіант B — Neon.tech</h3>
+<ol><li><b>neon.tech</b> → Sign up → <b>Create project</b>.</li><li>На Dashboard натисніть <b>Connect</b>, скопіюйте <b>Connection string</b> (з увімкненим Pooled connection) і вставте в <code>DATABASE_URL</code>. Параметри <code>?sslmode=...</code> у кінці можна залишити — код їх прибирає й вмикає SSL сам.</li></ol>
+</div>
+
+<h2 id="s3">Тестові дані (сідер)</h2>
+<div class="step">
+<p>Запускайте з папки <code>backend</code> при активованому <code>.venv</code> і заповненому <code>.env</code>:</p>
+<pre><code>python seed.py            # додасть дані, якщо БД порожня
+python seed.py --reset    # повністю перестворить таблиці</code></pre>
+<p>Створиться: 520 квізів (по 5–8 питань, ≈3300 питань), 520 гравців з випадковими балами, акаунти:</p>
+<div class="tw"><table><tr><th>Логін</th><th>Пароль</th><th>Роль</th></tr><tr><td>admin</td><td>Admin12345</td><td>admin</td></tr><tr><td>demo</td><td>Player12345</td><td>user</td></tr></table></div>
+<div class="note">Сідер запускається <b>локально</b>, але пише у хмарну БД — тому на Render його запускати не треба (безкоштовний тариф не має консолі). Перед здачею змініть пароль адміна або видаліть акаунт.</div>
+</div>
+
+<h2 id="s4">GitHub</h2>
+<div class="step">
+<ol>
+<li>На <b>github.com</b> → <b>New repository</b> → назва <code>quizbattle</code> (можна Private). Нічого не додавайте (без README).</li>
+<li>У терміналі в корені проєкту (папка <code>QuizBattle</code>):</li>
+</ol>
+<pre><code>git init
+git add .
+git commit -m "QuizBattle: backend + android"
+git branch -M main
+git remote add origin https://github.com/&lt;ваш-логін&gt;/quizbattle.git
+git push -u origin main</code></pre>
+<p>Файл <code>.env</code> у <code>.gitignore</code>, тому паролі на GitHub не потраплять. Перевірте це на сторінці репозиторію.</p>
+</div>
+
+<h2 id="s5">Деплой на Render</h2>
+<div class="step">
+<h3>Спосіб 1 — через Blueprint (найпростіше)</h3>
+<ol>
+<li><b>render.com</b> → Sign up через GitHub.</li>
+<li><b>New → Blueprint</b> → оберіть репозиторій <code>quizbattle</code> → Render прочитає <code>render.yaml</code>.</li>
+<li>Коли попросить значення <code>DATABASE_URL</code> — вставте рядок з Supabase/Neon. <code>SECRET_KEY</code> згенерується сам.</li>
+<li>Натисніть <b>Apply / Deploy</b>.</li>
+</ol>
+<h3>Спосіб 2 — вручну</h3>
+<ol>
+<li><b>New → Web Service</b> → підключіть репозиторій.</li>
+<li>Заповніть поля:</li>
+</ol>
+<div class="tw"><table>
+<tr><th>Поле</th><th>Значення</th></tr>
+<tr><td>Root Directory</td><td><code>backend</code></td></tr>
+<tr><td>Runtime</td><td>Python 3</td></tr>
+<tr><td>Build Command</td><td><code>pip install -r requirements.txt</code></td></tr>
+<tr><td>Start Command</td><td><code>uvicorn app.main:app --host 0.0.0.0 --port $PORT</code></td></tr>
+<tr><td>Instance Type</td><td>Free</td></tr>
+<tr><td>Env: DATABASE_URL</td><td>рядок підключення з розділу 2</td></tr>
+<tr><td>Env: SECRET_KEY</td><td>довгий випадковий рядок</td></tr>
+<tr><td>Env: PYTHON_VERSION</td><td><code>3.11.9</code></td></tr>
+</table></div>
+<ol start="3"><li>Після деплою вгорі з'явиться адреса вигляду <code>https://quizbattle-api-xxxx.onrender.com</code>. Відкрийте <code>/health</code> (має бути <code>{"status":"ok"}</code>) та <code>/docs</code>.</li></ol>
+<div class="warn">Безкоштовний Render «засинає» після ~15 хв без запитів, і перший запит після цього триває 30–60 с. Додаток має таймаути по 60 с, але перед демонстрацією відкрийте <code>/health</code> у браузері, щоб «розбудити» сервер.</div>
+<h3>Railway (альтернатива)</h3>
+<p>New Project → Deploy from GitHub repo → у Settings задайте Root Directory <code>backend</code>, Start Command як вище, додайте змінні <code>DATABASE_URL</code> і <code>SECRET_KEY</code> → Settings → Networking → <b>Generate Domain</b>.</p>
+</div>
+
+<h2 id="s6">Android-додаток</h2>
+<div class="step">
+<ol>
+<li>Android Studio → <b>File → Open</b> → оберіть папку <code>android</code> (не корінь репозиторію).</li>
+<li>Дочекайтеся Gradle Sync (потрібен JDK 17 — вбудований у Studio підходить).</li>
+<li>Відкрийте <code>app/build.gradle.kts</code> і замініть адресу сервера (зі слешем у кінці):</li>
+</ol>
+<pre><code>buildConfigField("String", "BASE_URL", "\"https://quizbattle-api-xxxx.onrender.com/\"")</code></pre>
+<ol start="4"><li>Запустіть на емуляторі або телефоні (<b>Run ▶</b>). Увійдіть як <code>demo / Player12345</code> або <code>admin / Admin12345</code> — адміну з'явиться вкладка «Адмін».</li></ol>
+<h3>Локальний сервер замість Render</h3>
+<p>Запустіть uvicorn з <code>--host 0.0.0.0</code> і поставте <code>BASE_URL</code> = <code>http://10.0.2.2:8000/</code> (це адреса вашого ПК з емулятора). Для фізичного телефону — IP комп'ютера в одній Wi-Fi мережі, напр. <code>http://192.168.1.10:8000/</code>. У маніфесті вже дозволено http (<code>usesCleartextTraffic</code>); для фінальної збірки це краще прибрати.</p>
+</div>
+
+<h2 id="s7">Перевірка вимог ТЗ</h2>
+<div class="tw"><table>
+<tr><th>Вимога</th><th>Де реалізовано</th><th>Як перевірити</th></tr>
+<tr><td><b>А.</b> JWT, сесія в DataStore, Bearer-інтерцептор</td><td><code>security.py</code>, <code>deps.py</code>, <code>routers/auth.py</code>; <code>SessionStore.kt</code>, <code>ApiClient.kt</code> (AuthInterceptor + автооновлення через refresh)</td><td>Увійдіть → повністю закрийте додаток → відкрийте: логін не просить</td></tr>
+<tr><td><b>Б.</b> Ролі user/admin, CRUD, 403</td><td><code>require_admin</code> у <code>deps.py</code>; <code>routers/quizzes.py</code>; <code>ui/admin/</code></td><td>У Swagger авторизуйтесь як demo → <code>POST /quizzes</code> дає 403; як admin — 201</td></tr>
+<tr><td><b>В.</b> 500+ об'єктів, пагінація, Lazy Loading</td><td><code>seed.py</code>; <code>page/limit</code> у <code>/quizzes</code> і <code>/leaderboard</code>; <code>PagingSources.kt</code>, LazyColumn + індикатор унизу</td><td>Прокрутіть каталог: унизу з'являється спінер і підвантажується ще 20; у логах запити <code>page=2,3…</code></td></tr>
+<tr><td><b>Г.</b> Пошук, фільтри, сортування на сервері</td><td><code>list_quizzes</code> (SQL <code>WHERE/ORDER BY</code>); <code>QuizListViewModel.kt</code> (flatMapLatest → новий Pager)</td><td>Введіть «історія», оберіть IT / Складно / Популярні — список скидається на 1-шу сторінку</td></tr>
+<tr><td><b>Д.</b> Актуальні дані в сесії</td><td><code>/quizzes/{id}/submit</code>; <code>Repository.currentUser</code>, <code>sessionGames</code>; таймер у <code>GameViewModel.kt</code></td><td>Пройдіть квіз: бали й місце в шапці та профілі оновились без перезаходу</td></tr>
+<tr><td><b>БД</b> users, quizzes, questions, game_sessions</td><td><code>app/models.py</code> (cascade delete питань)</td><td>Видаліть квіз в адмінці — його питання зникають</td></tr>
+</table></div>
+
+<h2 id="s8">API-ендпоінти</h2>
+<div class="tw"><table>
+<tr><th>Метод і шлях</th><th>Доступ</th><th>Опис</th></tr>
+<tr><td><span class="pill">POST</span> /auth/register, /auth/login, /auth/refresh</td><td>публічно</td><td>Повертає access + refresh токени та користувача</td></tr>
+<tr><td><span class="pill">GET</span> /users/me, /users/me/history</td><td>user</td><td>Профіль із місцем у рейтингу; історія ігор</td></tr>
+<tr><td><span class="pill">GET</span> /quizzes?page&amp;limit&amp;search&amp;category&amp;difficulty&amp;sort_by</td><td>user</td><td>Каталог з пагінацією та фільтрами</td></tr>
+<tr><td><span class="pill">GET</span> /quizzes/categories, /quizzes/{id}</td><td>user</td><td>Категорії; квіз із питаннями (правильні відповіді бачить лише admin)</td></tr>
+<tr><td><span class="pill">POST</span> /questions/{id}/check</td><td>user</td><td>Миттєва перевірка відповіді під час гри</td></tr>
+<tr><td><span class="pill">POST</span> /quizzes/{id}/submit</td><td>user</td><td>Перерахунок балів на сервері, новий рахунок і місце</td></tr>
+<tr><td><span class="pill">GET</span> /leaderboard?page&amp;limit</td><td>user</td><td>Глобальний рейтинг</td></tr>
+<tr><td><span class="pill">POST/PUT/DELETE</span> /quizzes, /quizzes/{id}, /quizzes/{id}/questions, /questions/{id}</td><td>admin</td><td>Повний CRUD квізів і питань</td></tr>
+</table></div>
+
+<h2 id="s9">Якщо щось не працює</h2>
+<div class="tw"><table>
+<tr><th>Симптом</th><th>Причина й рішення</th></tr>
+<tr><td>Render: <code>Network is unreachable</code> / timeout до БД</td><td>Використано Direct connection Supabase (IPv6). Візьміть <b>Transaction pooler</b> (порт 6543).</td></tr>
+<tr><td><code>password authentication failed</code></td><td>Неправильний пароль або не закодовані спецсимволи в URL. Для pooler користувач має вигляд <code>postgres.&lt;ref&gt;</code>.</td></tr>
+<tr><td>Додаток: «Немає зв'язку із сервером»</td><td>Render щойно прокидається — повторіть за хвилину; або в <code>BASE_URL</code> немає <code>https://</code> чи слеша в кінці.</td></tr>
+<tr><td>Studio скаржиться на відсутній <code>gradle-wrapper.jar</code></td><td>Settings → Build Tools → Gradle → оберіть Gradle JDK 17 і дистрибутив Gradle 8.7; або в терміналі Studio: <code>gradle wrapper --gradle-version 8.7</code>.</td></tr>
+<tr><td>Studio пропонує оновити AGP / Kotlin</td><td>Можна прийняти. Якщо Compose Compiler видає помилку версії — оновіть Kotlin і Compose разом (для Kotlin 2.0+ додається плагін <code>org.jetbrains.kotlin.plugin.compose</code>).</td></tr>
+<tr><td>Пошук кирилицею нічого не знаходить</td><td>Пошук регістронезалежний у PostgreSQL із UTF-8; перевірте, що шукаєте по <b>назві</b> квізу (напр. «Історія України»).</td></tr>
+<tr><td>401 після довгої перерви</td><td>Access-токен живе 60 хв, refresh — 30 днів. Після їх спливання додаток повертає на екран входу — це очікувано.</td></tr>
+</table></div>
+
+</main>
+</div>
+<script>
+document.querySelectorAll('pre').forEach(function(pre){
+  var b=document.createElement('button');b.textContent='Копіювати';
+  b.onclick=function(){navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function(){b.textContent='Скопійовано';setTimeout(function(){b.textContent='Копіювати'},1500)})};
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
